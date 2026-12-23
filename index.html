@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#20382f">
+<meta name="description" content="Your personal Mongol Derby training companion.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Mongol Derby Training</title>
+<style>
+:root{--forest:#20382f;--moss:#71836a;--sand:#f2eee4;--paper:#fffdf8;--ink:#26332d;--muted:#778078;--line:#e4e0d6;--gold:#c59b55;--red:#a65b4d;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{background:var(--forest);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 20px;border-radius:0 0 26px 26px}
+.topline{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:1.5px;opacity:.8;font-weight:700}
+h1{font-size:28px;line-height:1.05;margin:17px 0 5px;letter-spacing:.3px}.sub{color:#d5ddd4;font-size:13px}
+.hero{margin-top:18px;border-radius:16px;overflow:hidden;height:142px;background:linear-gradient(90deg,rgba(19,42,33,.78),rgba(19,42,33,.08)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80') center 52%/cover;display:flex;align-items:end;padding:15px;font-size:13px;color:white;font-weight:600}
+main{padding:18px 16px;max-width:720px;margin:auto}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-2px}.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px}.stat strong{font-size:22px;display:block;color:var(--forest)}.stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:rgba(255,253,248,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav button{border:0;background:none;color:var(--muted);font-size:10px;padding:5px 1px;display:flex;flex-direction:column;align-items:center;gap:4px}nav button b{font-size:19px;font-weight:500}nav button.active{color:var(--forest);font-weight:800}
+h2{font-size:20px;margin:4px 0 12px;color:var(--forest)}h3{font-size:15px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.45}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.stack{display:grid;gap:12px}.gap8{display:grid;gap:8px}.section{margin-top:18px}
+.tag{font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:var(--moss);font-weight:800}
+.big{font-size:22px;font-weight:750;color:var(--forest)}.progress{height:8px;background:#e9e5dc;border-radius:20px;overflow:hidden;margin:9px 0}.progress i{height:100%;display:block;background:var(--moss);border-radius:20px}
+button.primary{border:0;border-radius:13px;background:var(--forest);color:white;padding:13px 15px;font-weight:700;font-size:14px;width:100%}button.secondary{border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--forest);padding:10px 12px;font-weight:650}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:14px}label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:7px 0 5px}
+.check{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.check input{width:19px;height:19px;accent-color:var(--forest)}
+.daypill{padding:9px 12px;border-radius:12px;background:#edf0e9;color:var(--forest);font-size:12px;font-weight:700;display:inline-block}
+.session{background:#edf0e9;border-radius:15px;padding:15px}.session .name{font-size:18px;font-weight:750;color:var(--forest);margin:5px 0}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:4px}.tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--paper);padding:9px 12px;border-radius:30px;color:var(--muted);font-size:12px}.tabs button.active{background:var(--forest);color:#fff;border-color:var(--forest)}
+.logitem{border-left:3px solid var(--moss);padding:5px 0 5px 12px}.empty{text-align:center;padding:25px 10px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:22px}
+@media(min-width:650px){main{padding-top:24px}.hero{height:180px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="topline"><span>YOUR TRAINING HQ</span><span>FIELD NOTES · 01</span></div>
+ <h1>MONGOL DERBY</h1><div class="sub">Stronger. Fitter. Derby ready.</div>
+ <div class="hero">Seven months. One extraordinary ride.</div>
+</header>
+<main id="app"></main>
+<nav id="nav">
+ <button data-page="today" class="active"><b>◉</b>Today</button>
+ <button data-page="plan"><b>▦</b>Plan</button>
+ <button data-page="rides"><b>♞</b>Ride log</button>
+ <button data-page="library"><b>▤</b>Exercises</button>
+ <button data-page="progress"><b>↗</b>Progress</button>
+</nav>
+<script>
+const KEY='mongol-derby-v1';
+const weekPlan=[
+ ['Strength A + mobility','35 min','Legs, glutes and core'],
+ ['Brisk walk','25 min','Conversational cardio'],
+ ['Ride – Horse 1','40 min','Endurance and saddle time'],
+ ['Strength B + mobility','35 min','Upper body and core'],
+ ['Recovery walk + mobility','20 min','Easy movement and recovery'],
+ ['Ride – Horse 2','45 min','Balance and riding skills'],
+ ['Easy hike / walk','45 min','Build outdoor endurance']
+];
+const workouts={
+ A:[['Goblet squat','2–3 × 10','Sit between your hips; keep the movement controlled.'],['Romanian deadlift','2–3 × 10','Hinge at the hips, keep your back neutral and weights close.'],['Step-ups','2 × 10 each side','Use a stable low step; control the lowering phase.'],['Glute bridge','3 × 15','Drive through your feet and squeeze your glutes.'],['Calf raises','3 × 15','Rise slowly and lower with control.'],['Side plank','2 × 20–30 sec each','Keep your body in a straight line.']],
+ B:[['Dumbbell row','3 × 12','Pull elbow towards your hip without twisting.'],['Shoulder press','2 × 10','Use a comfortable range and avoid arching your back.'],['Push-ups','2 × 8–12','Use a wall, bench or knees to scale.'],['Dead bug','3 × 10 each','Keep your lower back steady as you move.'],['Bird dog','2 × 10 each','Reach long without rotating your pelvis.'],['Farmer carry','3 × 30 sec','Walk tall while holding weights at your sides.']]
+};
+const mobility=['90/90 hip switches – 2 min','Hip flexor stretch – 1 min each side','Adductor rock backs – 1 min','Figure-four stretch – 1 min each side','Thoracic rotations – 2 min','Gentle hamstring mobility – 1 min'];
+let data=load(),page='today',selectedDay=data.selectedDay||1;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{checks:{},rides:[],sessions:[],selectedDay:1}}catch(e){return {checks:{},rides:[],sessions:[],selectedDay:1}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function checkKey(){return String(selectedDay)}
+function render(){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ const app=document.getElementById('app');
+ if(page==='today')app.innerHTML=today();
+ if(page==='plan')app.innerHTML=plan();
+ if(page==='rides')app.innerHTML=rides();
+ if(page==='library')app.innerHTML=library();
+ if(page==='progress')app.innerHTML=progress();
+}
+function today(){
+ const idx=(selectedDay-1)%7, p=weekPlan[idx], checks=data.checks[checkKey()]||[false,false,false,false], n=checks.filter(Boolean).length;
+ const tasks=['Complete planned session (or scaled version)','10 minutes of mobility','Fuel and hydrate properly','Prepare clothes or equipment for tomorrow'];
+ return `<div class="stats"><div class="stat"><strong>7</strong><span>Months to prepare</span></div><div class="stat"><strong>2</strong><span>Strength days / week</span></div><div class="stat"><strong>2–3</strong><span>Rides / week</span></div></div>
+ <div class="section row"><div><div class="tag">Foundation block</div><h2>Daily check-in</h2></div><span class="daypill">DAY ${selectedDay} / 28</span></div>
+ <label for="day">Training day</label><select id="day" onchange="setDay(this.value)">${Array.from({length:28},(_,i)=>`<option value="${i+1}" ${selectedDay===i+1?'selected':''}>Day ${i+1} · Week ${Math.floor(i/7)+1}</option>`).join('')}</select>
+ <div class="section session"><div class="tag">Today's session</div><div class="name">${p[0]}</div><div class="muted">${p[1]} · ${p[2]}</div><p class="muted">Roster busy? Scale it down. Consistency matters more than perfection.</p></div>
+ <div class="section panel"><div class="row"><h3>Daily checklist</h3><strong>${n}/4</strong></div><div class="progress"><i style="width:${n*25}%"></i></div>${tasks.map((t,i)=>`<label class="check"><input type="checkbox" ${checks[i]?'checked':''} onchange="toggleCheck(${i},this.checked)"><span>${t}</span></label>`).join('')}</div>
+ <div class="section panel"><h3>Choose your energy level</h3><div class="tabs">${['Great','Good','Tired','Exhausted'].map(x=>`<button class="${(data.energy||'Good')===x?'active':''}" onclick="setEnergy('${x}')">${x}</button>`).join('')}</div><p class="muted" id="energyTip">${energyTip(data.energy||'Good')}</p></div>
+ <div class="section panel"><h3>Quick mobility</h3><div class="muted">${mobility.slice(0,3).join(' · ')}</div></div>`;
+}
+function energyTip(x){return x==='Great'?'Green day: complete the planned session if recovery is good.':x==='Good'?'Steady day: do the planned session at a comfortable effort.':x==='Tired'?'Amber day: try 15–20 easy minutes or a reduced session.': 'Red day: rest or gentle mobility. Recovery is training too.'}
+function plan(){return `<div class="tag">Flexible weekly rhythm</div><h2>Your training plan</h2><p class="muted">Move sessions around your veterinary roster. Prioritise recovery and avoid doubling up missed sessions.</p><div class="stack">${weekPlan.map((p,i)=>`<div class="panel row"><div><div class="tag">SESSION ${i+1}</div><h3>${p[0]}</h3><div class="muted">${p[2]}</div></div><span class="daypill">${p[1]}</span></div>`).join('')}</div><div class="section panel"><h3>28-day progression</h3><p class="muted">Week 1: establish the routine. Week 2: add a little duration. Week 3: build gradually. Week 4: consolidate and review. Increase only when technique, energy and recovery are good. Repeat a week if needed.</p></div><div class="section panel"><h3>Riding focus</h3><p class="muted"><b>Endurance ride:</b> relaxed, sustained riding and saddle tolerance.<br><b>Skills ride:</b> transitions, balance, lighter seat and independent riding.<br><b>Optional third ride:</b> relaxed 20–40 minutes if time and recovery allow.</p></div>`}
+function rides(){return `<div class="tag">Saddle time</div><h2>Ride log</h2><p class="muted">Track both horses, time in the saddle, terrain and how you felt.</p><div class="panel"><form id="rideForm"><label>Horse</label><select name="horse"><option>Horse 1</option><option>Horse 2</option></select><label>Date</label><input name="date" type="date" value="${new Date().toISOString().slice(0,10)}" required><label>Duration (minutes)</label><input name="minutes" type="number" min="1" placeholder="e.g. 60" required><label>Terrain / ride focus</label><select name="focus"><option>Endurance</option><option>Skills and balance</option><option>Hills / varied terrain</option><option>Easy recovery ride</option><option>Other</option></select><label>Notes</label><textarea name="notes" rows="3" placeholder="How did you feel? Pace, terrain, saddle comfort..."></textarea><button class="primary" type="submit">Save ride</button></form></div><div class="section"><div class="row"><h3>Recent rides</h3><span class="tag">${data.rides.length} logged</span></div>${data.rides.length?data.rides.slice().reverse().map(r=>`<div class="panel logitem"><div class="row"><b>${esc(r.horse)}</b><span class="daypill">${r.minutes} min</span></div><div class="muted">${esc(r.date)} · ${esc(r.focus)}</div>${r.notes?`<p class="muted">${esc(r.notes)}</p>`:''}<button class="secondary" onclick="deleteRide('${r.id}')">Delete</button></div>`).join(''):'<div class="panel empty">Your ride log will appear here after your first ride.</div>'}</div>`}
+function library(){return `<div class="tag">Movement library</div><h2>Strength & mobility</h2><p class="muted">Start with bodyweight or light weights. Use a comfortable, pain-free range. Stop or modify anything that causes pain.</p><div class="tabs"><button class="active" onclick="showWorkout('A',this)">Workout A</button><button onclick="showWorkout('B',this)">Workout B</button><button onclick="showMobility(this)">Mobility</button></div><div id="workoutContent" class="section stack">${workoutHtml('A')}</div>`}
+function workoutHtml(k){return workouts[k].map(x=>`<div class="panel"><h3>${x[0]}</h3><div class="tag">${x[1]}</div><p class="muted">${x[2]}</p></div>`).join('')}
+function showWorkout(k,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('workoutContent').innerHTML=workoutHtml(k)}
+function showMobility(btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('workoutContent').innerHTML=mobility.map(x=>`<div class="panel"><h3>${x}</h3><p class="muted">Move gently and breathe normally. Do not force the stretch.</p></div>`).join('')}
+function progress(){const total=data.rides.reduce((s,r)=>s+Number(r.minutes||0),0), count=data.rides.length, horses=['Horse 1','Horse 2'];return `<div class="tag">Your training record</div><h2>Progress</h2><div class="stats"><div class="stat"><strong>${count}</strong><span>Rides logged</span></div><div class="stat"><strong>${Math.round(total/60*10)/10}</strong><span>Ride hours</span></div><div class="stat"><strong>${Object.values(data.checks).flat().filter(Boolean).length}</strong><span>Checklist ticks</span></div></div><div class="section panel"><h3>Riding by horse</h3>${horses.map(h=>{let rs=data.rides.filter(r=>r.horse===h);return `<div class="row" style="margin-top:12px"><span>${h}</span><b>${rs.length} rides · ${rs.reduce((s,r)=>s+Number(r.minutes),0)} min</b></div>`}).join('')}</div><div class="section panel"><h3>Weekly reflection</h3><label>What went well?</label><textarea id="wentWell" rows="2" placeholder="Small wins count...">${esc(data.reflection||'')}</textarea><label>What needs adjusting?</label><textarea id="adjust" rows="2" placeholder="Roster, energy, soreness, motivation...">${esc(data.adjust||'')}</textarea><button class="primary" onclick="saveReflection()">Save reflection</button></div><div class="section panel"><h3>Milestones</h3>${['Complete the first 28 days consistently','Build comfortable 90-minute rides','Build longer walking and hiking endurance','Develop stronger legs, core and riding stability','Progress towards consecutive riding days','Practise longer saddle time and recovery between efforts'].map((x,i)=>`<label class="check"><input type="checkbox" ${data.milestones?.[i]?'checked':''} onchange="milestone(${i},this.checked)"><span>${x}</span></label>`).join('')}</div><div class="section"><button class="secondary" onclick="exportData()">Export my training data (CSV)</button> <button class="secondary" onclick="resetData()">Reset app data</button></div><p class="muted">Your information is saved in this browser on this device. Export regularly to keep a backup.</p>`}
+function setDay(v){selectedDay=Number(v);data.selectedDay=selectedDay;save();render()}
+function toggleCheck(i,v){let c=data.checks[checkKey()]||[false,false,false,false];c[i]=v;data.checks[checkKey()]=c;save();render()}
+function setEnergy(v){data.energy=v;save();render()}
+function deleteRide(id){if(confirm('Delete this ride?')){data.rides=data.rides.filter(r=>r.id!==id);save();render()}}
+function saveReflection(){data.reflection=document.getElementById('wentWell').value;data.adjust=document.getElementById('adjust').value;save();alert('Reflection saved.')}
+function milestone(i,v){data.milestones=data.milestones||[];data.milestones[i]=v;save()}
+function exportData(){let rows=[['Date','Horse','Minutes','Focus','Notes'],...data.rides.map(r=>[r.date,r.horse,r.minutes,r.focus,r.notes])];let csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='mongol-derby-rides.csv';a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(confirm('This will erase your saved training data on this device. Export first if you want a backup.')){localStorage.removeItem(KEY);data=load();selectedDay=1;render()}}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{page=b.dataset.page;render()}));
+document.addEventListener('submit',e=>{if(e.target.id==='rideForm'){e.preventDefault();let f=new FormData(e.target);data.rides.push({id:Date.now().toString(),horse:f.get('horse'),date:f.get('date'),minutes:Number(f.get('minutes')),focus:f.get('focus'),notes:f.get('notes')});save();render()}});
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

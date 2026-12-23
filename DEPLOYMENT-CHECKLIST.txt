@@ -1,0 +1,9 @@
+QUICK CHECKLIST
+[ ] Extract the ZIP first
+[ ] Upload index.html to the repository root
+[ ] Upload manifest.webmanifest to the repository root
+[ ] Upload sw.js to the repository root
+[ ] Upload the icons folder (with both PNGs)
+[ ] Enable GitHub Pages: main branch, /(root)
+[ ] Open the HTTPS GitHub Pages URL in iPhone Safari
+[ ] Share > Add to Home Screen
